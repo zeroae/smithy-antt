@@ -74,4 +74,3 @@ jobs:
           }
           for tgz in ./tarballs/zeroae-smithy-antt-*-*.tgz; do publish "$tgz"; done
           publish "./tarballs/zeroae-smithy-antt-$version.tgz"
-          publish "./tarballs/smithy-antt-$version.tgz"

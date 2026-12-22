@@ -73,31 +73,26 @@ function main() {
     optionalDependencies[pkgName] = version;
   }
 
-  for (const [dirName, pkgName] of [
-    ["zeroae-smithy-antt", "@zeroae/smithy-antt"],
-    ["smithy-antt", "smithy-antt"],
-  ]) {
-    const pkgDir = path.join(DIST_DIR, dirName);
-    const destLauncher = path.join(pkgDir, "bin", "smithy-antt.js");
-    fs.mkdirSync(path.dirname(destLauncher), { recursive: true });
-    fs.copyFileSync(path.join(NPM_DIR, "bin", "smithy-antt.js"), destLauncher);
-    fs.chmodSync(destLauncher, 0o755);
-    fs.copyFileSync(path.join(ROOT, "LICENSE"), path.join(pkgDir, "LICENSE"));
-    fs.copyFileSync(path.join(ROOT, "README.md"), path.join(pkgDir, "README.md"));
-    const manifest = {
-      name: pkgName,
-      description:
-        "Compiler from AWS Smithy models (JSON AST v2 and .smithy IDL + mathematical overlays) to checked AnTT formal libraries",
-      ...common,
-      keywords: ["smithy", "antt", "compiler", "aws", "formal-verification"],
-      bin: { "smithy-antt": "bin/smithy-antt.js" },
-      files: ["bin", "LICENSE", "README.md"],
-    };
-    if (Object.keys(optionalDependencies).length > 0) {
-      manifest.optionalDependencies = optionalDependencies;
-    }
-    writeJson(path.join(pkgDir, "package.json"), manifest);
+  const pkgDir = path.join(DIST_DIR, "zeroae-smithy-antt");
+  const destLauncher = path.join(pkgDir, "bin", "smithy-antt.js");
+  fs.mkdirSync(path.dirname(destLauncher), { recursive: true });
+  fs.copyFileSync(path.join(NPM_DIR, "bin", "smithy-antt.js"), destLauncher);
+  fs.chmodSync(destLauncher, 0o755);
+  fs.copyFileSync(path.join(ROOT, "LICENSE"), path.join(pkgDir, "LICENSE"));
+  fs.copyFileSync(path.join(ROOT, "README.md"), path.join(pkgDir, "README.md"));
+  const manifest = {
+    name: "@zeroae/smithy-antt",
+    description:
+      "Compiler from AWS Smithy models (JSON AST v2 and .smithy IDL + mathematical overlays) to checked AnTT formal libraries",
+    ...common,
+    keywords: ["smithy", "antt", "compiler", "aws", "formal-verification"],
+    bin: { "smithy-antt": "bin/smithy-antt.js" },
+    files: ["bin", "LICENSE", "README.md"],
+  };
+  if (Object.keys(optionalDependencies).length > 0) {
+    manifest.optionalDependencies = optionalDependencies;
   }
+  writeJson(path.join(pkgDir, "package.json"), manifest);
 
   console.log(`Assembled npm packages for v${version} in ${DIST_DIR}`);
 }
