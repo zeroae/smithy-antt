@@ -1,0 +1,27 @@
+[package]
+name = "smithy-antt"
+version = "0.1.0"
+edition = "2024"
+description = "Compiler from AWS Smithy models (JSON AST v2 and .smithy IDL + mathematical overlays) to checked AnTT formal libraries"
+license = "Apache-2.0"
+repository = "https://github.com/zeroae/smithy-antt"
+homepage = "https://github.com/zeroae/smithy-antt"
+documentation = "https://docs.rs/smithy-antt"
+readme = "README.md"
+keywords = ["smithy", "antt", "compiler", "aws", "formal-verification"]
+categories = ["compilers", "development-tools"]
+exclude = [".github/*", "npm/*", "out/*"]
+
+[lib]
+name = "smithy_antt"
+path = "src/lib.rs"
+
+[[bin]]
+name = "smithy-antt"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"] }
+thiserror = "2.0"
