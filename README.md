@@ -20,6 +20,16 @@ Validated against **31 official AWS service models** from `aws/api-models-aws` (
 | `service` & `resource` (including `service.rename`) | `<Service>Request` and `<Service>Response` dispatch sum types |
 | Mathematical overlay traits (`@atomic`, `@isolation`, `@distinctTargets`, `@idempotency`, `@ambiguousCommit`, `@consistency`, `@sizeLimit`, `@linearizable`, plus arbitrary custom `@trait`s) | `Rt.SemanticContract` metadata **plus** executable, operation-bound proof obligations in `src/Semantics.antt`: `<Op>_Transition`, `<Op>_preserves`, `<Op>_DistinctTargets`, `<Op>_WithinIdempotencyWindow`, `<Op>_IdempotentReplay`, `<Op>_FitsEnvelope`, `<Op>_LinearizableExec`, `<Op>_ReadConsistent` |
 
+## Installation
+
+```bash
+# Rust / Cargo (crates.io)
+cargo install smithy-antt
+
+# Or via npm (prebuilt Linux/macOS binaries)
+npx @zeroae/smithy-antt --help
+```
+
 ## CLI Usage
 
 ### Compile a Smithy model + overlay into an AnTT project

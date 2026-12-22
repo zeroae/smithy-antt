@@ -1,6 +1,6 @@
 [package]
 name = "smithy-antt"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2024"
 description = "Compiler from AWS Smithy models (JSON AST v2 and .smithy IDL + mathematical overlays) to checked AnTT formal libraries"
 license = "Apache-2.0"
